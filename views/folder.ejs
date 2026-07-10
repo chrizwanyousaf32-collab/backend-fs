@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= folder.name %></title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <a href="/" class="back-btn">⬅ Back</a>
+
+    <h1>📁 <%= folder.name %></h1>
+
+    <a href="/upload/<%= folder._id %>" class="upload-btn">
+        Upload Image
+    </a>
+
+    <div class="gallery">
+
+        <% if(images.length===0){ %>
+
+            <h3>No Images Uploaded Yet</h3>
+
+        <% } %>
+
+        <% images.forEach(image => { %>
+
+            <div class="card">
+
+                <img
+                    src="<%= image.imageUrl %>"
+                    alt="<%= image.originalName %>"
+                >
+
+                <h4><%= image.originalName %></h4>
+
+                <p>
+                    Uploaded:
+                    <%= new Date(image.createdAt).toLocaleString() %>
+                </p>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+</body>
+</html>

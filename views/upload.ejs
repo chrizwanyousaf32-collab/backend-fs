@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Image</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <a href="/folder/<%= folder._id %>" class="back-btn">
+        ⬅ Back
+    </a>
+
+    <h1>Upload Image</h1>
+
+    <h2><%= folder.name %></h2>
+
+    <form
+        action="/upload/<%= folder._id %>"
+        method="POST"
+        enctype="multipart/form-data"
+        class="upload-form"
+    >
+
+        <input
+            type="file"
+            name="image"
+            accept="image/*"
+            required
+        >
+
+        <button type="submit">
+            Upload Image
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Folder Manager</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📁 Image Folder Manager</h1>
+
+    <form action="/folder" method="POST" class="create-form">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter Folder Name"
+            required
+        >
+
+        <button>Create Folder</button>
+
+    </form>
+
+    <div class="folders">
+
+        <% if(folders.length===0){ %>
+
+            <h3>No Folder Found</h3>
+
+        <% } %>
+
+        <% folders.forEach(folder=>{ %>
+
+            <a href="/folder/<%= folder._id %>" class="folder">
+
+                📁 <%= folder.name %>
+
+                <small>
+                    Created :
+                    <%= new Date(folder.createdAt).toLocaleString() %>
+                </small>
+
+            </a>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+</body>
+</html>
