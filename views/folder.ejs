@@ -1,55 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= folder.name %></title>
 
-    <link rel="stylesheet" href="/style.css">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title><%= folder.name %></title>
+
+<link rel="stylesheet" href="/style.css">
+
 </head>
+
+
 <body>
+
 
 <div class="container">
 
-    <a href="/" class="back-btn">⬅ Back</a>
 
-    <h1>📁 <%= folder.name %></h1>
+<a href="/" class="back-btn">
+⬅ Back
+</a>
 
-    <a href="/upload/<%= folder._id %>" class="upload-btn">
-        Upload Image
-    </a>
 
-    <div class="gallery">
 
-        <% if(images.length===0){ %>
+<h1>
+📁 <%= folder.name %>
+</h1>
 
-            <h3>No Images Uploaded Yet</h3>
 
-        <% } %>
 
-        <% images.forEach(image => { %>
+<a href="/upload/<%= folder._id %>" class="upload-btn">
+Upload Image / Video
+</a>
 
-            <div class="card">
 
-                <img
-                    src="<%= image.imageUrl %>"
-                    alt="<%= image.originalName %>"
-                >
 
-                <h4><%= image.originalName %></h4>
 
-                <p>
-                    Uploaded:
-                    <%= new Date(image.createdAt).toLocaleString() %>
-                </p>
+<div class="gallery">
 
-            </div>
 
-        <% }) %>
+<% if(images.length === 0){ %>
 
-    </div>
+<h3>
+No Files Uploaded Yet
+</h3>
+
+<% } %>
+
+
+
+
+
+<% images.forEach(image => { %>
+
+
+<div class="card">
+
+
+
+<% if(image.fileType === "video"){ %>
+
+
+<video width="300" controls>
+
+<source src="<%= image.imageUrl %>">
+
+Your browser does not support video.
+
+</video>
+
+
+
+<% } else { %>
+
+
+
+<img
+
+src="<%= image.imageUrl %>"
+
+alt="<%= image.originalName %>"
+
+width="300"
+
+/>
+
+
+
+<% } %>
+
+
+
+
+
+<h4>
+<%= image.originalName %>
+</h4>
+
+
+
+<a 
+href="<%= image.imageUrl %>"
+download="<%= image.originalName %>"
+class="download-btn"
+>
+⬇ Download
+</a>
+
+
+
+<p>
+
+Uploaded:
+
+<%= new Date(image.createdAt).toLocaleString() %>
+
+</p>
+
+
 
 </div>
 
+
+<% }) %>
+
+
+
+</div>
+
+
+</div>
+
+
 </body>
+
 </html>

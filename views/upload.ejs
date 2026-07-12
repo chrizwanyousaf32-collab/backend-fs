@@ -1,45 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upload Image</title>
 
-    <link rel="stylesheet" href="/style.css">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Upload File</title>
+
+<link rel="stylesheet" href="/style.css">
+
 </head>
+
+
 <body>
+
 
 <div class="container">
 
-    <a href="/folder/<%= folder._id %>" class="back-btn">
-        ⬅ Back
-    </a>
 
-    <h1>Upload Image</h1>
+<a href="/folder/<%= folder._id %>" class="back-btn">
+⬅ Back
+</a>
 
-    <h2><%= folder.name %></h2>
 
-    <form
-        action="/upload/<%= folder._id %>"
-        method="POST"
-        enctype="multipart/form-data"
-        class="upload-form"
-    >
+<h1>Upload Image / Video</h1>
 
-        <input
-            type="file"
-            name="image"
-            accept="image/*"
-            required
-        >
 
-        <button type="submit">
-            Upload Image
-        </button>
+<h2>📁 <%= folder.name %></h2>
 
-    </form>
+
+
+<form
+action="/upload/<%= folder._id %>"
+method="POST"
+enctype="multipart/form-data"
+class="upload-form"
+>
+
+
+<input
+
+type="file"
+
+name="image"
+
+accept="image/*,video/*"
+
+required
+
+>
+
+
+<button type="submit">
+
+Upload File
+
+</button>
+
+
+</form>
+
 
 </div>
 
+
 </body>
+
 </html>
